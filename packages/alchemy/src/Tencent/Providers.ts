@@ -10,6 +10,7 @@ import * as Credentials from "./Credentials.ts";
 import { Default as DefaultEnvironment } from "./Environment.ts";
 import * as Scf from "./Scf/index.ts";
 import * as Tag from "./Tag/index.ts";
+import * as Tdmq from "./Tdmq/index.ts";
 
 export class Providers extends Provider.ProviderCollection<Providers>()(
   "Tencent",
@@ -23,7 +24,7 @@ export type ProviderRequirements = Layer.Services<ReturnType<typeof providers>>;
 export const providers = (): Layer.Layer<Providers, never, any> =>
   Layer.effect(
     Providers,
-    Provider.collection([Scf.Function, Tag.Tag, Cos.Bucket]),
+    Provider.collection([Scf.Function, Tag.Tag, Cos.Bucket, Tdmq.Queue]),
   ).pipe(
     Layer.provide(
       Layer.mergeAll(
@@ -33,6 +34,7 @@ export const providers = (): Layer.Layer<Providers, never, any> =>
           Scf.FunctionProvider(),
           Tag.TagProvider(),
           Cos.BucketProvider(),
+          Tdmq.QueueProvider(),
         ),
       ),
     ),
