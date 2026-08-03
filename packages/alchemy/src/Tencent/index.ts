@@ -1,9 +1,7 @@
-/**
- * Tencent Cloud provider for alchemy.
- *
- * The generated Effect SDK is `@distilled.cloud/tencent` (hand-written in
- * distilled). This package will add the provider layer (environment,
- * credentials, resources) in a follow-up wave; for now it exposes the SDK
- * surface so `import * as Tencent from "alchemy/Tencent"` works.
- */
-export * as Tencent from "@distilled.cloud/tencent";
+export * from "./Credentials.ts";
+export * from "./Environment.ts";
+export * from "./Providers.ts";
+export * from "./Auth/AuthProvider.ts";
+
+export * as Scf from "./Scf/index.ts";
+export * as Tag from "./Tag/index.ts";
