@@ -43,6 +43,29 @@ export interface Bucket extends Resource<
   Providers
 > {}
 
+/**
+ * A Tencent Cloud Object Storage (COS) bucket — the R2/S3-parallel object
+ * store, reached over the S3-compatible endpoint.
+ *
+ * COS bucket names are `<name>-<appid>`; the appid suffix is appended
+ * automatically from the resolved environment. A bucket name is auto-generated
+ * from the app, stage, and logical ID unless you provide one via `bucketName`.
+ * @resource
+ * @section Creating a Bucket
+ * @example Basic Bucket
+ * ```typescript
+ * import * as Tencent from "alchemy/Tencent";
+ *
+ * const bucket = yield* Tencent.Cos.Bucket("assets", {});
+ * ```
+ *
+ * @example Bucket with a custom name
+ * ```typescript
+ * const bucket = yield* Tencent.Cos.Bucket("assets", {
+ *   bucketName: "my-company-assets",
+ * });
+ * ```
+ */
 export const Bucket = Resource<Bucket>("Tencent.Cos.Bucket");
 
 const createBucketName = (id: string, appId: string) =>
