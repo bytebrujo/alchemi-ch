@@ -199,6 +199,18 @@
       "worker": "./src/Neon/*/index.ts",
       "import": "./lib/Neon/*/index.js"
     },
+    "./Tencent": {
+      "types": "./lib/Tencent/index.d.ts",
+      "bun": "./src/Tencent/index.ts",
+      "worker": "./src/Tencent/index.ts",
+      "import": "./lib/Tencent/index.js"
+    },
+    "./Tencent/*": {
+      "types": "./lib/Tencent/*/index.d.ts",
+      "bun": "./src/Tencent/*/index.ts",
+      "worker": "./src/Tencent/*/index.ts",
+      "import": "./lib/Tencent/*/index.js"
+    },
     "./Prisma": {
       "types": "./lib/Prisma/index.d.ts",
       "bun": "./src/Prisma/index.ts",
@@ -359,6 +371,7 @@
     "@distilled.cloud/core": "workspace:*",
     "@distilled.cloud/neon": "workspace:*",
     "@distilled.cloud/planetscale": "workspace:*",
+    "@distilled.cloud/tencent": "workspace:*",
     "@effect/sql-d1": "catalog:",
     "@effect/sql-sqlite-do": "catalog:",
     "@effect/vitest": "catalog:",
