@@ -30,6 +30,21 @@ export interface TagResource extends Resource<
   Providers
 > {}
 
+/**
+ * A Tencent Cloud tag — an existence-only `key`/`value` pair used to label
+ * cloud resources (e.g. for internal Alchemy ownership branding).
+ * @resource
+ * @section Creating a Tag
+ * @example Basic Tag
+ * ```typescript
+ * import * as Tencent from "alchemy/Tencent";
+ *
+ * const tag = yield* Tencent.Tag.Tag("team", {
+ *   key: "team",
+ *   value: "platform",
+ * });
+ * ```
+ */
 export const Tag = Resource<TagResource>("Tencent.Tag.Tag");
 
 /**

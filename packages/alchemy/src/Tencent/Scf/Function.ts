@@ -5,7 +5,7 @@ import * as Schedule from "effect/Schedule";
 import { isResolved } from "../../Diff.ts";
 import { createPhysicalName } from "../../PhysicalName.ts";
 import * as Provider from "../../Provider.ts";
-import { Resource } from "../../Resource.ts";
+import { Resource, type ResourceBinding } from "../../Resource.ts";
 import { createInternalTags, diffTags } from "../../Tags.ts";
 import { zipCode } from "../../Util/zip.ts";
 import { TencentEnvironment } from "../Environment.ts";
@@ -71,11 +71,59 @@ export interface Function extends Resource<
     region: string;
     accountId: string;
   },
-  never,
+  {
+    env?: Record<string, any>;
+  },
   Providers
 > {}
 
+/**
+ * A Tencent Cloud Serverless Cloud Function (SCF), the Worker/Lambda-parallel
+ * runtime host.
+ *
+ * A function name is auto-generated from the app, stage, and logical ID
+ * unless you provide one via `functionName`. Source is bundled to `index.mjs`
+ * and uploaded as a zip; environment variables and tags can be attached at
+ * create time.
+ * @resource
+ * @section Creating a Function
+ * @example Basic Function
+ * ```typescript
+ * import * as Tencent from "alchemy/Tencent";
+ *
+ * const fn = yield* Tencent.Scf.Function("api", {
+ *   handler: "index.handler",
+ *   source: `export function handler() {
+ *     return { statusCode: 200, body: "hello" };
+ *   }`,
+ * });
+ * ```
+ *
+ * @example Function with env and timeout
+ * ```typescript
+ * const fn = yield* Tencent.Scf.Function("api", {
+ *   handler: "index.handler",
+ *   source: `export function handler() { return { statusCode: 200 }; }`,
+ *   memorySize: 256,
+ *   timeout: 10,
+ *   environment: { LOG_LEVEL: "debug" },
+ * });
+ * ```
+ */
 export const Function = Resource<Function>("Tencent.Scf.Function");
+
+/**
+ * True for any Alchemy host that accepts the `{ env }` binding contract —
+ * the SCF `Function` for now.
+ */
+export const isBindingHost = (value: any): value is Function => {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "Type" in value &&
+    value.Type === "Tencent.Scf.Function"
+  );
+};
 
 const DEFAULT_RUNTIME = "Nodejs16.13";
 const DEFAULT_MEMORY = 128;
@@ -169,12 +217,35 @@ export const FunctionProvider = () =>
           }
           return undefined;
         }),
-        reconcile: Effect.fn(function* ({ id, news = {}, output, session }) {
+        reconcile: Effect.fn(function* ({
+          id,
+          news = {},
+          output,
+          session,
+          bindings,
+        }) {
           const functionName =
             output?.functionName ?? (yield* createFunctionName(id));
           const internalTags = yield* createInternalTags(id);
           const allTags = { ...internalTags, ...news.tags };
-          const variables = envToVariables(news.environment);
+          // Environment = props env merged with binding-contributed env vars
+          // (capabilities like a bucket bind the runtime via `host.bind`).
+          const boundEnv = (bindings ?? [])
+            .filter(
+              (b) =>
+                (
+                  b as ResourceBinding<Function["Binding"]> & {
+                    action?: string;
+                  }
+                ).action !== "delete",
+            )
+            .map((b) => b?.data?.env)
+            .reduce<Record<string, any>>(
+              (acc, env) => ({ ...acc, ...env }),
+              {},
+            );
+          const mergedEnv = { ...(news.environment ?? {}), ...boundEnv };
+          const variables = envToVariables(mergedEnv);
           const handler = news.handler ?? "";
           const source = news.source ?? "";
           const runtime = news.runtime ?? DEFAULT_RUNTIME;
