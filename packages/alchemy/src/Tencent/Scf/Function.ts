@@ -77,6 +77,39 @@ export interface Function extends Resource<
   Providers
 > {}
 
+/**
+ * A Tencent Cloud Serverless Cloud Function (SCF), the Worker/Lambda-parallel
+ * runtime host.
+ *
+ * A function name is auto-generated from the app, stage, and logical ID
+ * unless you provide one via `functionName`. Source is bundled to `index.mjs`
+ * and uploaded as a zip; environment variables and tags can be attached at
+ * create time.
+ * @resource
+ * @section Creating a Function
+ * @example Basic Function
+ * ```typescript
+ * import * as Tencent from "alchemy/Tencent";
+ *
+ * const fn = yield* Tencent.Scf.Function("api", {
+ *   handler: "index.handler",
+ *   source: `export function handler() {
+ *     return { statusCode: 200, body: "hello" };
+ *   }`,
+ * });
+ * ```
+ *
+ * @example Function with env and timeout
+ * ```typescript
+ * const fn = yield* Tencent.Scf.Function("api", {
+ *   handler: "index.handler",
+ *   source: `export function handler() { return { statusCode: 200 }; }`,
+ *   memorySize: 256,
+ *   timeout: 10,
+ *   environment: { LOG_LEVEL: "debug" },
+ * });
+ * ```
+ */
 export const Function = Resource<Function>("Tencent.Scf.Function");
 
 /**
