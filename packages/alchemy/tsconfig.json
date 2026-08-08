@@ -55,7 +55,13 @@
       "path": "../../distilled/packages/axiom/tsconfig.json"
     },
     {
+      "path": "../../distilled/packages/gcp/tsconfig.json"
+    },
+    {
       "path": "../../distilled/packages/neon/tsconfig.json"
+    },
+    {
+      "path": "../../distilled/packages/tencent/tsconfig.json"
     },
     {
       "path": "../../cloudflare-tools/packages/cloudflare-rolldown-plugin/tsconfig.json"

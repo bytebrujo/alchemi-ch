@@ -24,7 +24,13 @@
       "path": "./distilled/packages/axiom/tsconfig.json"
     },
     {
+      "path": "./distilled/packages/gcp/tsconfig.json"
+    },
+    {
       "path": "./distilled/packages/neon/tsconfig.json"
+    },
+    {
+      "path": "./distilled/packages/tencent/tsconfig.json"
     },
     // cloudflare-tools (submodule) — reference the composite leaf configs
     // directly; the per-package tsconfig.json files are non-composite

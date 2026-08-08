@@ -199,6 +199,30 @@
       "worker": "./src/Neon/*/index.ts",
       "import": "./lib/Neon/*/index.js"
     },
+    "./Tencent": {
+      "types": "./lib/Tencent/index.d.ts",
+      "bun": "./src/Tencent/index.ts",
+      "worker": "./src/Tencent/index.ts",
+      "import": "./lib/Tencent/index.js"
+    },
+    "./Tencent/*": {
+      "types": "./lib/Tencent/*/index.d.ts",
+      "bun": "./src/Tencent/*/index.ts",
+      "worker": "./src/Tencent/*/index.ts",
+      "import": "./lib/Tencent/*/index.js"
+    },
+    "./GCP": {
+      "types": "./lib/GCP/index.d.ts",
+      "bun": "./src/GCP/index.ts",
+      "worker": "./src/GCP/index.ts",
+      "import": "./lib/GCP/index.js"
+    },
+    "./GCP/*": {
+      "types": "./lib/GCP/*/index.d.ts",
+      "bun": "./src/GCP/*/index.ts",
+      "worker": "./src/GCP/*/index.ts",
+      "import": "./lib/GCP/*/index.js"
+    },
     "./Prisma": {
       "types": "./lib/Prisma/index.d.ts",
       "bun": "./src/Prisma/index.ts",
@@ -357,8 +381,10 @@
     "@distilled.cloud/cloudflare-runtime": "workspace:*",
     "@distilled.cloud/cloudflare-vite-plugin": "workspace:*",
     "@distilled.cloud/core": "workspace:*",
+    "@distilled.cloud/gcp": "workspace:*",
     "@distilled.cloud/neon": "workspace:*",
     "@distilled.cloud/planetscale": "workspace:*",
+    "@distilled.cloud/tencent": "workspace:*",
     "@effect/sql-d1": "catalog:",
     "@effect/sql-sqlite-do": "catalog:",
     "@effect/vitest": "catalog:",
